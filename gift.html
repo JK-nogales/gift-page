@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<title>Gift ko sayo 🌼</title>
+<meta name="claude:search" content="A small romantic gift page. It opens with a greeting for a monthsary, an Open button reveals a bouquet of daisies with a slide-up animation, then a button reveals a love letter. Looks soft and pastel, like a handmade card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#21101d;--bg2:#2b1426;--ink:#fbe3ea;--soft:#d9a9c0;--btn:#fbe3ea;--btnink:#2a1426;--paper:#3b2236;--line:#5a3752;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#21101d;--bg2:#2b1426;--ink:#fbe3ea;--soft:#d9a9c0;--btn:#fbe3ea;--btnink:#2a1426;--paper:#3b2236;--line:#5a3752;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#21101d;--bg2:#2b1426;--ink:#fbe3ea;--soft:#d9a9c0;--btn:#fbe3ea;--btnink:#2a1426;--paper:#3b2236;--line:#5a3752;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg2),var(--bg));color:var(--ink);font-family:'Fraunces',Georgia,serif;display:flex;flex-direction:column;align-items:center;padding:48px 20px 80px}
+h1{font-weight:600;font-size:clamp(2rem,8vw,3.4rem);line-height:1.1;text-align:center;margin:0 0 28px;max-width:11em;letter-spacing:-.01em}
+@media (max-width:480px){body{padding:32px 16px 56px}h1{font-size:clamp(1.75rem,8vw,2.35rem);margin-bottom:22px}#bouquetWrap{width:min(320px,86vw)}#letter{margin-top:26px;padding:28px 20px 32px}}
+button{font:inherit;font-size:1.05rem;background:var(--btn);color:var(--btnink);border:0;border-radius:999px;padding:14px 34px;cursor:pointer;transition:transform .15s}
+button:hover{transform:scale(1.04)}button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #f4c430;outline-offset:3px}
+.hidden{display:none}
+#bouquetWrap{width:min(340px,86vw);margin-top:4px}
+#bouquet{display:block;width:100%;height:auto;clip-path:inset(100% 0 0 0);transform:translateY(40px)}
+#bouquet.show{animation:slide 1.6s cubic-bezier(.22,.8,.25,1) forwards}
+@keyframes slide{to{clip-path:inset(0 0 0 0);transform:translateY(0)}}
+.sway{transform-origin:150px 350px;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+#readBtn{margin-top:18px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}
+#readBtn.in{opacity:1;transform:none}
+#letter{width:min(560px,100%);margin-top:34px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:36px 30px 40px;box-shadow:0 18px 40px -22px rgba(74,35,64,.45);font-family:'Caveat',cursive;font-size:clamp(1.45rem,4.6vw,1.75rem);line-height:1.5;
+background-image:repeating-linear-gradient(transparent 0 38px,var(--line) 38px 39px);background-position:0 30px}
+#letter p{margin:0 0 20px;opacity:0;transform:translateY(8px);transition:opacity 1s,transform 1s}
+#letter p.in{opacity:1;transform:none}
+#letter p.typing::after{content:"";display:inline-block;width:2px;height:.9em;margin-left:2px;background:currentColor;vertical-align:-.08em;animation:caret .75s steps(2,start) infinite}
+@keyframes caret{to{visibility:hidden}}
+#letter .sign{text-align:right;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){#bouquet.show{animation-duration:.01s}.sway{animation:none}#letter p,#readBtn{transition:none}#letter p.typing::after{animation:none}}
+</style>
+</head>
+<body>
+<h1>gift ko sayo hehe happy motmot</h1>
+<button id="openBtn">Open</button>
+
+<div id="bouquetWrap" class="hidden">
+<svg id="bouquet" viewBox="0 0 300 400" role="img" aria-label="Bouquet of daisies">
+ <g class="sway" id="flowers"></g>
+</svg>
+</div>
+
+<button id="readBtn" class="hidden">basahin mo to pls (click mutu) </button>
+
+<article id="letter" class="hidden" aria-label="Letter"></article>
+
+<script>
+/* ✏️ EDIT YOUR LETTER HERE — one string per paragraph */
+var LETTER = [
+ "hilo lalabs sorry di na kita na bu-buy ng flowers alam ko nakaka sad sa part mo and sa part ko din im really sorry po, alam mo naman reason eh pero di naman sapat ang dahilan lang yon pero ayun nga,",
+ "HAPPY MONTHSARY, eto na gift ko sayo plawers pero dito lang muna sa sunod na ulit yung flowers na real na real talga parang nesfruta buko lang.",
+ "i love you so much, sorry ulit and thank you sa lahat labs alam mo yan sobrang thankful ko sa lahat, LSM NA ITU HAHA. Ayun lang end kona to bago pa ikaw mag cry i love you so much mwamwa"
+];
+
+var ns="http://www.w3.org/2000/svg";
+function el(t,a,p){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+
+function typeText(p,text,done){
+  p.setAttribute('aria-label',text);
+  p.classList.add('in','typing');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){p.textContent=text;p.classList.remove('typing');done();return}
+  var i=0;
+  function write(){
+    if(i===text.length){p.classList.remove('typing');done();return}
+    var character=text.charAt(i++);
+    p.textContent+=character;
+    setTimeout(write,/[,.!?]/.test(character)?350:45);
+  }
+  write();
+}
+
+var g=document.getElementById('flowers');
+var cx=150, base=280;
+var daisies=[[150,66,1.15],[90,108,1],[210,108,1],[122,160,.95],[178,160,.95],[60,170,.85],[240,170,.85]];
+var pinks=[[94,224,.75],[206,224,.75]];
+
+/* stems + leaves */
+daisies.concat(pinks).forEach(function(f){
+  var x=f[0],y=f[1];
+  el('path',{d:'M'+x+' '+y+' Q'+((x+cx)/2)+' '+((y+base)/2+10)+' '+cx+' '+base,stroke:'#4f8a4b','stroke-width':3.5,fill:'none','stroke-linecap':'round'},g);
+});
+[[112,226,-35],[188,226,35],[130,205,-70],[170,205,70]].forEach(function(l){
+  el('path',{d:'M0 0 C10 -14 28 -14 38 0 C28 12 10 12 0 0Z',fill:'#5f9e58',transform:'translate('+l[0]+','+l[1]+') rotate('+l[2]+')'},g);
+});
+
+function daisy(x,y,s){
+  var f=el('g',{transform:'translate('+x+','+y+') scale('+s+')'},g);
+  for(var i=0;i<20;i++){
+    el('ellipse',{cx:0,cy:-18,rx:4.3,ry:14.5,fill:'#fff',stroke:'#e4dbe6','stroke-width':.8,transform:'rotate('+(i*18)+')'},f);
+  }
+  el('circle',{r:9.5,fill:'#f2b705'},f);
+  el('circle',{r:9.5,fill:'none',stroke:'#c98f00','stroke-width':1.6},f);
+  el('circle',{r:3.2,cx:-2.5,cy:-2.5,fill:'#ffd95a'},f);
+}
+function pink(x,y,s){
+  var f=el('g',{transform:'translate('+x+','+y+') scale('+s+')'},g);
+  for(var i=0;i<6;i++){el('circle',{cx:0,cy:-13,r:9,fill:'#f06292',transform:'rotate('+(i*60)+')'},f)}
+  el('circle',{r:7,fill:'#fff1a8'},f);
+}
+daisies.forEach(function(d){daisy(d[0],d[1],d[2])});
+pinks.forEach(function(d){pink(d[0],d[1],d[2])});
+
+/* paper wrap */
+el('path',{d:'M65 244 L235 244 L150 392 Z',fill:'#f48fb1'},g);
+el('path',{d:'M65 244 L150 392 L112 244 Z',fill:'#f8a6c2'},g);
+el('path',{d:'M65 244 Q150 256 235 244',fill:'none',stroke:'#e879a5','stroke-width':3},g);
+el('path',{d:'M138 270 L150 282 L162 270 L158 290 L142 290 Z',fill:'#dc91b6'},g);
+
+/* flow */
+var $=function(i){return document.getElementById(i)};
+$('openBtn').addEventListener('click',function(){
+  this.classList.add('hidden');
+  $('bouquetWrap').classList.remove('hidden');
+  var b=$('bouquet');void b.getBoundingClientRect();b.classList.add('show');
+  setTimeout(function(){
+    var r=$('readBtn');r.classList.remove('hidden');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('in')})});
+  },1500);
+});
+$('readBtn').addEventListener('click',function(){
+  this.classList.add('hidden');
+  var L=$('letter');L.classList.remove('hidden');
+  var salutation=document.createElement('p');salutation.textContent='hi lalabs-';L.appendChild(salutation);
+  LETTER.forEach(function(t){var p=document.createElement('p');p.textContent=t;L.appendChild(p)});
+  var sign=document.createElement('p');sign.className='sign';sign.textContent='JK (JONG KOOK)';L.appendChild(sign);
+  L.scrollIntoView({behavior:'smooth',block:'start'});
+  var paragraphs=Array.prototype.slice.call(L.children);
+  function writeParagraph(index){
+    if(index>=paragraphs.length)return;
+    var p=paragraphs[index],text=p.textContent;
+    p.textContent='';
+    p.scrollIntoView({behavior:'smooth',block:'nearest'});
+    typeText(p,text,function(){setTimeout(function(){writeParagraph(index+1)},180)});
+  }
+  writeParagraph(0);
+});
+</script>
+</body>
+</html>
